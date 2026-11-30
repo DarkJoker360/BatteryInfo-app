@@ -4,32 +4,32 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <color name="colorPrimary">#2E7D32</color>
+    <color name="colorPrimary">#6750A4</color>
     <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorPrimaryContainer">#A8DAB5</color>
-    <color name="colorOnPrimaryContainer">#002106</color>
-    <color name="colorSecondary">#52634F</color>
+    <color name="colorPrimaryContainer">#E9DDFF</color>
+    <color name="colorOnPrimaryContainer">#24143D</color>
+    <color name="colorSecondary">#625B71</color>
     <color name="colorOnSecondary">#FFFFFF</color>
-    <color name="colorSecondaryContainer">#D5E8D0</color>
-    <color name="colorOnSecondaryContainer">#101F0F</color>
-    <color name="colorTertiary">#38656B</color>
+    <color name="colorSecondaryContainer">#E8DEF8</color>
+    <color name="colorOnSecondaryContainer">#211A2B</color>
+    <color name="colorTertiary">#42656A</color>
     <color name="colorOnTertiary">#FFFFFF</color>
-    <color name="colorTertiaryContainer">#BBEBF2</color>
-    <color name="colorOnTertiaryContainer">#001F23</color>
+    <color name="colorTertiaryContainer">#C4E9ED</color>
+    <color name="colorOnTertiaryContainer">#002023</color>
     <color name="colorError">#BA1A1A</color>
     <color name="colorOnError">#FFFFFF</color>
     <color name="colorErrorContainer">#FFDAD6</color>
     <color name="colorOnErrorContainer">#410002</color>
-    <color name="colorOutline">#72796F</color>
-    <color name="colorOutlineVariant">#C2C9BD</color>
-    <color name="colorSurface">#F8FDF6</color>
-    <color name="colorOnSurface">#191D17</color>
-    <color name="colorSurfaceVariant">#DDE5DA</color>
-    <color name="colorOnSurfaceVariant">#424940</color>
-    <color name="colorInverseSurface">#2E322C</color>
-    <color name="colorInverseOnSurface">#EFF2EA</color>
-    <color name="colorInversePrimary">#8DBE99</color>
-    <color name="colorSurfaceTint">#2E7D32</color>
+    <color name="colorOutline">#797582</color>
+    <color name="colorOutlineVariant">#CAC4D0</color>
+    <color name="colorSurface">#F8F5FF</color>
+    <color name="colorOnSurface">#1C1B1F</color>
+    <color name="colorSurfaceVariant">#E7E0EC</color>
+    <color name="colorOnSurfaceVariant">#49454F</color>
+    <color name="colorInverseSurface">#313036</color>
+    <color name="colorInverseOnSurface">#F3EFF7</color>
+    <color name="colorInversePrimary">#D0BCFF</color>
+    <color name="colorSurfaceTint">#6750A4</color>
 
     <color name="colorPrimaryDark">#8DBE99</color>
     <color name="colorOnPrimaryDark">#00390E</color>
@@ -65,7 +65,17 @@
     <color name="battery_high">#4CAF50</color>
     <color name="battery_full">#2E7D32</color>
     <color name="battery_charging">#1976D2</color>
-    
+    <color name="battery_saver_background">#F8D77A</color>
+    <color name="battery_saver_text">#342600</color>
+
+    <!-- Semantic status colors -->
+    <color name="status_good_container">#C8E6C9</color>
+    <color name="status_good_content">#1B5E20</color>
+    <color name="status_caution_container">#FFF9C4</color>
+    <color name="status_caution_content">#5D4037</color>
+    <color name="status_error_container">#FFCDD2</color>
+    <color name="status_error_content">#B71C1C</color>
+
     <!-- Legacy colors for backward compatibility -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

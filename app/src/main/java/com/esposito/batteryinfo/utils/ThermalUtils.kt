@@ -11,23 +11,41 @@ import android.os.PowerManager
 import com.esposito.batteryinfo.R
 import java.io.Closeable
 
+enum class ThermalColorCategory {
+    GOOD,
+    CAUTION,
+    HIGH
+}
+
 object ThermalUtils {
 
-    fun observeThermalStatus(context: Context, onStatusChanged: (String) -> Unit): Closeable {
+    fun observeThermalStatus(context: Context, onStatusChanged: (Int, String) -> Unit): Closeable {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return Closeable {}
         }
 
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         val listener = PowerManager.OnThermalStatusChangedListener { status ->
-            onStatusChanged(context.getString(statusLabelResource(status)))
+            onStatusChanged(status, context.getString(statusLabelResource(status)))
         }
 
         powerManager.addThermalStatusListener(listener)
-        onStatusChanged(context.getString(statusLabelResource(powerManager.currentThermalStatus)))
+        onStatusChanged(
+            powerManager.currentThermalStatus,
+            context.getString(statusLabelResource(powerManager.currentThermalStatus))
+        )
 
         return Closeable {
             powerManager.removeThermalStatusListener(listener)
+        }
+    }
+
+    fun colorCategory(status: Int): ThermalColorCategory {
+        return when (status) {
+            PowerManager.THERMAL_STATUS_NONE,
+            PowerManager.THERMAL_STATUS_LIGHT -> ThermalColorCategory.GOOD
+            PowerManager.THERMAL_STATUS_MODERATE -> ThermalColorCategory.CAUTION
+            else -> ThermalColorCategory.HIGH
         }
     }
 

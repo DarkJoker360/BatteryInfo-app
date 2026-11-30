@@ -1,33 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SPDX-FileCopyrightText: 2025 Simone Esposito
+  SPDX-FileCopyrightText: 2026 Simone Esposito
   SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <color name="colorPrimaryDark">#8DBE99</color>
-    <color name="colorOnPrimaryDark">#003910</color>
-    <color name="colorPrimaryContainerDark">#005D1E</color>
-    <color name="colorOnPrimaryContainerDark">#A8DAB5</color>
-    <color name="colorSecondaryDark">#B9CCB4</color>
-    <color name="colorOnSecondaryDark">#243424</color>
-    <color name="colorSecondaryContainerDark">#3A4B39</color>
-    <color name="colorOnSecondaryContainerDark">#D5E8D0</color>
-    <color name="colorTertiaryDark">#A0CFD6</color>
-    <color name="colorOnTertiaryDark">#00363B</color>
-    <color name="colorTertiaryContainerDark">#1E4D53</color>
-    <color name="colorOnTertiaryContainerDark">#BBEBF2</color>
+    <color name="colorPrimaryDark">#D0BCFF</color>
+    <color name="colorOnPrimaryDark">#381E72</color>
+    <color name="colorPrimaryContainerDark">#E9DDFF</color>
+    <color name="colorOnPrimaryContainerDark">#24143D</color>
+    <color name="colorSecondaryDark">#D0C4E0</color>
+    <color name="colorOnSecondaryDark">#352D42</color>
+    <color name="colorSecondaryContainerDark">#E8DEF8</color>
+    <color name="colorOnSecondaryContainerDark">#211A2B</color>
+    <color name="colorTertiaryDark">#A9D0D4</color>
+    <color name="colorOnTertiaryDark">#17383C</color>
+    <color name="colorTertiaryContainerDark">#C4E9ED</color>
+    <color name="colorOnTertiaryContainerDark">#002023</color>
     <color name="colorErrorDark">#FFB4AB</color>
     <color name="colorOnErrorDark">#690005</color>
     <color name="colorErrorContainerDark">#93000A</color>
     <color name="colorOnErrorContainerDark">#FFDAD6</color>
-    <color name="colorOutlineDark">#8C9388</color>
-    <color name="colorOutlineVariantDark">#424940</color>
-    <color name="colorSurfaceDark">#0F130D</color>
-    <color name="colorOnSurfaceDark">#C4C7BF</color>
-    <color name="colorSurfaceVariantDark">#424940</color>
-    <color name="colorOnSurfaceVariantDark">#C2C9BD</color>
-    <color name="colorInverseSurfaceDark">#C4C7BF</color>
-    <color name="colorInverseOnSurfaceDark">#2E322C</color>
-    <color name="colorInversePrimaryDark">#2E7D32</color>
-    <color name="colorSurfaceTintDark">#8DBE99</color>
+    <color name="colorOutlineDark">#938D9D</color>
+    <color name="colorOutlineVariantDark">#4B4555</color>
+    <color name="colorSurfaceDark">#15131B</color>
+    <color name="colorOnSurfaceDark">#F1EDF7</color>
+    <color name="colorSurfaceVariantDark">#4B4555</color>
+    <color name="colorOnSurfaceVariantDark">#D0C9D9</color>
+    <color name="colorInverseSurfaceDark">#E7E1ED</color>
+    <color name="colorInverseOnSurfaceDark">#302D35</color>
+    <color name="colorInversePrimaryDark">#6750A4</color>
+    <color name="colorSurfaceTintDark">#D0BCFF</color>
+
+    <color name="status_good_container">#1B5E20</color>
+    <color name="status_good_content">#C8E6C9</color>
+    <color name="status_caution_container">#5D4037</color>
+    <color name="status_caution_content">#FFF9C4</color>
+    <color name="status_error_container">#B71C1C</color>
+    <color name="status_error_content">#FFCDD2</color>
 </resources>

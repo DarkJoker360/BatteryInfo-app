@@ -4,7 +4,7 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <style name="Theme.BatteryInfo" parent="Theme.Material3.DynamicColors.DayNight">
+    <style name="Theme.BatteryInfo" parent="Theme.Material3Expressive.DynamicColors.DayNight">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorOnPrimary">@color/colorOnPrimary</item>
         <item name="colorPrimaryContainer">@color/colorPrimaryContainer</item>
@@ -37,10 +37,10 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.BatteryInfo.Card" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardElevation">4dp</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="contentPadding">16dp</item>
+    <style name="Theme.BatteryInfo.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="contentPadding">0dp</item>
     </style>
 
     <style name="Theme.BatteryInfo.CardContent">
@@ -48,9 +48,9 @@
     </style>
 
     <style name="Theme.BatteryInfo.CardTitle">
-        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleLarge</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
     </style>
 
     <style name="Theme.BatteryInfo.CardValue">
@@ -90,7 +90,7 @@
         <item name="android:background">@android:color/transparent</item>
         <item name="android:elevation">0dp</item>
         <item name="elevation">0dp</item>
-        <item name="titleTextAppearance">@style/TextAppearance.Material3.HeadlineSmall</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.HeadlineLarge</item>
         <item name="titleTextColor">?attr/colorOnSurface</item>
         <item name="android:alpha">1.0</item>
     </style>

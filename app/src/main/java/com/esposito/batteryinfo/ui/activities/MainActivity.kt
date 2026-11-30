@@ -7,6 +7,7 @@ package com.esposito.batteryinfo.ui.activities
 
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.res.ColorStateList
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
@@ -16,6 +17,7 @@ import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -26,9 +28,11 @@ import com.esposito.batteryinfo.R
 import com.esposito.batteryinfo.databinding.ActivityHomeBinding
 import com.esposito.batteryinfo.ui.adapters.BatteryDetailAdapter
 import com.esposito.batteryinfo.ui.models.BatteryDetailItem
+import com.esposito.batteryinfo.ui.models.BatteryDetailValueTone
 import com.esposito.batteryinfo.ui.models.BatteryInfo
 import com.esposito.batteryinfo.ui.viewmodels.BatteryViewModel
 import com.esposito.batteryinfo.utils.BatteryUtils
+import com.esposito.batteryinfo.utils.ThermalColorCategory
 import com.esposito.batteryinfo.utils.ThermalUtils
 import com.esposito.batteryinfo.utils.UiUtils
 import com.google.android.material.card.MaterialCardView
@@ -43,6 +47,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var detailAdapter: BatteryDetailAdapter
     private var currentBatteryInfo: BatteryInfo? = null
     private var thermalStatusLabel: String? = null
+    private var thermalStatus: Int? = null
     private val silkInterpolator = AccelerateDecelerateInterpolator()
     
     private val batteryReceiver = object : BroadcastReceiver() {
@@ -155,11 +160,38 @@ class MainActivity : AppCompatActivity() {
         
         binding.txtHealthValue.text = getString(R.string.battery_level_percentage, batteryInfo.batteryHealthPercentage)
         binding.txtTemperatureValue.text = BatteryUtils.formatTemperature(batteryInfo.batteryTemperature)
+        updateBatteryHealthSummary(batteryInfo.batteryHealthPercentage)
+        updateTemperatureCardColors()
 
         updateBatteryHealthCard(batteryInfo.batteryHealthPercentage, batteryInfo.batteryDesignCapacity, batteryInfo.batteryCurrentCapacity)
         updateBatterySaverCard()
         updateBatteryWarning(batteryInfo.batteryLevel)
         updateDetailedInfo(batteryInfo)
+    }
+
+    private fun updateBatteryHealthSummary(healthPercentage: Int) {
+        val isHealthy = healthPercentage >= 80
+        val backgroundColor = if (isHealthy) R.color.status_good_container else R.color.status_error_container
+        val contentColor = if (isHealthy) R.color.status_good_content else R.color.status_error_content
+        binding.cardHealthSummary.setCardBackgroundColor(ContextCompat.getColor(this, backgroundColor))
+        val color = ContextCompat.getColor(this, contentColor)
+        binding.txtHealthValue.setTextColor(color)
+        binding.txtHealthLabel.setTextColor(color)
+        binding.imgHealthIcon.imageTintList = ColorStateList.valueOf(color)
+    }
+
+    private fun updateTemperatureCardColors() {
+        val status = thermalStatus ?: return
+        val colors = when (ThermalUtils.colorCategory(status)) {
+            ThermalColorCategory.GOOD -> R.color.status_good_container to R.color.status_good_content
+            ThermalColorCategory.CAUTION -> R.color.status_caution_container to R.color.status_caution_content
+            ThermalColorCategory.HIGH -> R.color.status_error_container to R.color.status_error_content
+        }
+        binding.cardTemperature.setCardBackgroundColor(ContextCompat.getColor(this, colors.first))
+        val contentColor = ContextCompat.getColor(this, colors.second)
+        binding.txtTemperatureValue.setTextColor(contentColor)
+        binding.txtTemperatureLabel.setTextColor(contentColor)
+        binding.imgTemperatureIcon.imageTintList = ColorStateList.valueOf(contentColor)
     }
 
     private fun updateBatteryWarning(batteryLevel: Int) {
@@ -176,25 +208,38 @@ class MainActivity : AppCompatActivity() {
     
     private fun updateDetailedInfo(batteryInfo: BatteryInfo) {
         val detailItems = mutableListOf<BatteryDetailItem>().apply {
-            add(BatteryDetailItem(getString(R.string.voltage), BatteryUtils.formatVoltage(batteryInfo.batteryVoltage)))
-            add(BatteryDetailItem(getString(R.string.current_capacity), BatteryUtils.formatCapacity(batteryInfo.batteryCurrentCapacity)))
-            add(BatteryDetailItem(getString(R.string.design_capacity), BatteryUtils.formatCapacity(batteryInfo.batteryDesignCapacity)))
-            add(BatteryDetailItem(getString(R.string.technology), batteryInfo.batteryTechnology))
+            add(BatteryDetailItem(getString(R.string.voltage), BatteryUtils.formatVoltage(batteryInfo.batteryVoltage), R.drawable.ic_bolt))
+            add(BatteryDetailItem(getString(R.string.current_capacity), BatteryUtils.formatCapacity(batteryInfo.batteryCurrentCapacity), R.drawable.ic_battery_plus))
+            add(BatteryDetailItem(getString(R.string.design_capacity), BatteryUtils.formatCapacity(batteryInfo.batteryDesignCapacity), R.drawable.ic_battery_outline))
+            add(BatteryDetailItem(getString(R.string.technology), batteryInfo.batteryTechnology, R.drawable.ic_science))
             if (batteryInfo.isCharging) {
-                add(BatteryDetailItem(getString(R.string.source), batteryInfo.chargingSource))
+                add(BatteryDetailItem(getString(R.string.source), batteryInfo.chargingSource, R.drawable.ic_power))
                 if (batteryInfo.chargingWattage > 0) {
-                    add(BatteryDetailItem(getString(R.string.charging_speed), String.format(Locale.US, getString(R.string.charging_wattage_format), batteryInfo.chargingWattage)))
+                    add(BatteryDetailItem(getString(R.string.charging_speed), String.format(Locale.US, getString(R.string.charging_wattage_format), batteryInfo.chargingWattage), R.drawable.ic_pulse))
                 }
             } else {
                 if (batteryInfo.dischargeSpeed > 0) {
-                    add(BatteryDetailItem(getString(R.string.discharge_speed), String.format(Locale.US, getString(R.string.charging_speed_format), batteryInfo.dischargeSpeed)))
+                    add(BatteryDetailItem(getString(R.string.discharge_speed), String.format(Locale.US, getString(R.string.charging_speed_format), batteryInfo.dischargeSpeed), R.drawable.ic_pulse))
                 }
             }
             if (batteryInfo.cycleCount > 0) {
-                add(BatteryDetailItem(getString(R.string.cycles), batteryInfo.cycleCount.toString()))
+                add(BatteryDetailItem(getString(R.string.cycles), batteryInfo.cycleCount.toString(), R.drawable.ic_autorenew))
             }
             thermalStatusLabel?.let { statusLabel ->
-                add(BatteryDetailItem(getString(R.string.thermal_status), statusLabel))
+                val valueTone = when (thermalStatus?.let(ThermalUtils::colorCategory)) {
+                    ThermalColorCategory.GOOD -> BatteryDetailValueTone.GOOD
+                    ThermalColorCategory.CAUTION -> BatteryDetailValueTone.CAUTION
+                    ThermalColorCategory.HIGH -> BatteryDetailValueTone.ERROR
+                    null -> BatteryDetailValueTone.DEFAULT
+                }
+                add(
+                    BatteryDetailItem(
+                        getString(R.string.thermal_status),
+                        statusLabel,
+                        R.drawable.ic_thermostat,
+                        valueTone = valueTone
+                    )
+                )
             }
         }
         detailAdapter.submitList(detailItems)
@@ -230,9 +275,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun startThermalMonitoring() {
         thermalStatusSubscription?.close()
-        thermalStatusSubscription = ThermalUtils.observeThermalStatus(this) { statusLabel ->
-            if (thermalStatusLabel != statusLabel) {
+        thermalStatusSubscription = ThermalUtils.observeThermalStatus(this) { status, statusLabel ->
+            if (thermalStatus != status || thermalStatusLabel != statusLabel) {
+                thermalStatus = status
                 thermalStatusLabel = statusLabel
+                updateTemperatureCardColors()
                 currentBatteryInfo?.let(::updateDetailedInfo)
             }
         }

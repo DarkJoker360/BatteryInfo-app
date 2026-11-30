@@ -2,7 +2,16 @@
 <!--
   SPDX-FileCopyrightText: 2025 Simone Esposito
   SPDX-License-Identifier: Apache-2.0
---><resources>
+-->
+<resources>
+    <style name="Theme.BatteryInfo" parent="Theme.Material3Expressive.DynamicColors.DayNight">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
     <style name="Theme.BatteryInfo.AppWidgetContainerParent" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="appWidgetRadius">@android:dimen/system_app_widget_background_radius</item>
         <item name="appWidgetInnerRadius">@android:dimen/system_app_widget_inner_radius</item>

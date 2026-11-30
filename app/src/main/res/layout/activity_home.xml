@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SPDX-FileCopyrightText: 2025 Simone Esposito
+  SPDX-FileCopyrightText: 2026 Simone Esposito
   SPDX-License-Identifier: Apache-2.0
 -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -9,6 +9,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     android:fitsSystemWindows="true"
     tools:context=".ui.activities.MainActivity">
 
@@ -27,8 +28,7 @@
             android:layout_height="?attr/actionBarSize"
             app:title="@string/app_name"
             app:titleCentered="false"
-            app:layout_scrollFlags="scroll|enterAlways|snap"
-            android:theme="@style/ThemeOverlay.Material3.Toolbar.Surface" />
+            app:layout_scrollFlags="scroll|enterAlways|snap" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -39,27 +39,24 @@
         android:fillViewport="true"
         android:scrollbars="none"
         android:overScrollMode="never"
-        android:scrollbarStyle="outsideOverlay"
-        android:fadeScrollbars="true"
-        android:scrollbarDefaultDelayBeforeFade="500"
-        android:scrollbarFadeDuration="300"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:paddingTop="24dp"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp"
             android:clipToPadding="false">
 
-            <!-- Current Battery Status Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardCurrentStatus"
                 style="@style/Theme.BatteryInfo.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="?attr/colorPrimaryContainer">
 
                 <LinearLayout
@@ -71,63 +68,72 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <ImageView
                             android:id="@+id/imgBatteryIcon"
-                            android:layout_width="48dp"
+                            android:layout_width="40dp"
                             android:layout_height="48dp"
+                            android:contentDescription="@string/battery"
                             android:src="@drawable/battery_full"
-                            android:contentDescription="@string/battery"/>
+                            app:tint="?attr/colorPrimary" />
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:layout_marginStart="16dp">
+                            android:orientation="vertical">
 
                             <TextView
                                 android:id="@+id/txtBatteryLevel"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:includeFontPadding="false"
                                 android:text="85%"
                                 android:textAppearance="@style/TextAppearance.Material3.DisplaySmall"
                                 android:textColor="?attr/colorOnPrimaryContainer"
-                                android:fontFamily="sans-serif-medium" />
+                                android:textSize="44sp" />
 
                             <TextView
                                 android:id="@+id/txtBatteryStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
                                 android:text="@string/battery_status_charging"
                                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textColor="?attr/colorOnPrimaryContainer"
-                                android:layout_marginTop="4dp" />
+                                android:textColor="?attr/colorOnPrimaryContainer" />
 
                         </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:gravity="end">
+                            android:gravity="center"
+                            android:orientation="vertical">
 
                             <TextView
                                 android:id="@+id/txtTimeRemaining"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:background="@drawable/bg_detail_value_pill"
+                                android:fontFamily="sans-serif-medium"
+                                android:paddingStart="10dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="5dp"
                                 android:text="2h 30m"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                                android:textColor="?attr/colorOnPrimaryContainer"
-                                android:fontFamily="sans-serif-medium" />
+                                android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+                                android:textColor="?attr/colorOnSecondaryContainer" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
                                 android:text="@string/time_remaining"
-                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                                 android:textColor="?attr/colorOnPrimaryContainer"
                                 android:alpha="0.8" />
 
@@ -139,83 +145,130 @@
                         android:id="@+id/progressBattery"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="18dp"
                         android:progress="85"
-                        app:indicatorColor="?attr/colorOnPrimaryContainer"
-                        app:trackColor="?attr/colorPrimaryContainer"
-                        app:trackThickness="8dp" />
+                        app:indicatorColor="?attr/colorPrimary"
+                        app:trackColor="?attr/colorSurfaceVariant"
+                        app:trackThickness="12dp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Quick Stats Grid -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp"
-                android:baselineAligned="false">
+                android:layout_marginBottom="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardHealthSummary"
                     style="@style/Theme.BatteryInfo.Card"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp">
+                    app:cardBackgroundColor="?attr/colorSecondaryContainer">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:gravity="center_vertical"
+                        android:minHeight="82dp"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
 
-                        <TextView
-                            android:id="@+id/txtHealthValue"
-                            style="@style/Theme.BatteryInfo.CardValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="92%" />
+                        <ImageView
+                            android:id="@+id/imgHealthIcon"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_favorite"
+                            app:tint="?attr/colorOnSecondaryContainer" />
 
-                        <TextView
-                            style="@style/Theme.BatteryInfo.CardSubtitle"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/health"
-                            android:layout_marginTop="4dp" />
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtHealthValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="92%"
+                                android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                                android:textColor="?attr/colorOnSecondaryContainer"
+                                android:textSize="28sp" />
+
+                            <TextView
+                                android:id="@+id/txtHealthLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/health"
+                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                android:textColor="?attr/colorOnSecondaryContainer" />
+
+                        </LinearLayout>
 
                     </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardTemperature"
                     style="@style/Theme.BatteryInfo.Card"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp">
+                    app:cardBackgroundColor="?attr/colorTertiaryContainer">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:gravity="center_vertical"
+                        android:minHeight="82dp"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
 
-                        <TextView
-                            android:id="@+id/txtTemperatureValue"
-                            style="@style/Theme.BatteryInfo.CardValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="32°C" />
+                        <ImageView
+                            android:id="@+id/imgTemperatureIcon"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_thermostat"
+                            app:tint="?attr/colorOnTertiaryContainer" />
 
-                        <TextView
-                            style="@style/Theme.BatteryInfo.CardSubtitle"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/temperature"
-                            android:layout_marginTop="4dp" />
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtTemperatureValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="32°C"
+                                android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                                android:textColor="?attr/colorOnTertiaryContainer"
+                                android:textSize="28sp" />
+
+                            <TextView
+                                android:id="@+id/txtTemperatureLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/temperature"
+                                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                                android:textColor="?attr/colorOnTertiaryContainer" />
+
+                        </LinearLayout>
 
                     </LinearLayout>
 
@@ -223,12 +276,12 @@
 
             </LinearLayout>
 
-            <!-- Detailed Info Section -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Theme.BatteryInfo.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -236,12 +289,36 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        style="@style/Theme.BatteryInfo.CardTitle"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/detailed_info"
-                        android:layout_marginBottom="16dp" />
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_detail_header_icon">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_layers"
+                                app:tint="?attr/colorOnSurfaceVariant" />
+
+                        </FrameLayout>
+
+                        <TextView
+                            style="@style/Theme.BatteryInfo.CardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/detailed_info" />
+
+                    </LinearLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/recyclerDetailedInfo"
@@ -253,147 +330,152 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Battery Health Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBatteryHealth"
                 style="@style/Theme.BatteryInfo.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="@color/dark_red">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical">
-
-                    <ImageView
-                        android:id="@+id/imgBatteryHealth"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="12dp"
-                        android:src="@drawable/ic_warning"
-                        app:tint="@color/white"
-                        android:contentDescription="@string/health" />
-
-                    <TextView
-                        android:id="@+id/txtBatteryHealthWarning"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/battery_assistance_required"
-                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                        android:textColor="@color/white"
-                        android:lineSpacingExtra="2dp" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Battery Saver Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardBatterySaver"
-                style="@style/Theme.BatteryInfo.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="#FF8F00">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="20dp"
-                    android:gravity="center_vertical">
-
-                    <ImageView
-                        android:id="@+id/imgBatterySaver"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="12dp"
-                        android:src="@drawable/battery_saver"
-                        android:contentDescription="@string/battery_saver" />
-
-                    <TextView
-                        android:id="@+id/txtBatterySaver"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/battery_saver_on"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="?attr/colorOnSecondaryContainer"
-                        android:lineSpacingExtra="2dp" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Battery Level Warning Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardBatteryWarning"
-                style="@style/Theme.BatteryInfo.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:visibility="gone"
                 app:cardBackgroundColor="?attr/colorErrorContainer">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical">
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/imgBatteryHealth"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="12dp"
+                        android:contentDescription="@string/health"
+                        android:src="@drawable/ic_warning"
+                        app:tint="?attr/colorOnErrorContainer" />
+
+                    <TextView
+                        android:id="@+id/txtBatteryHealthWarning"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/battery_assistance_required"
+                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                        android:textColor="?attr/colorOnErrorContainer" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBatterySaver"
+                style="@style/Theme.BatteryInfo.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/battery_saver_background">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/imgBatterySaver"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="12dp"
+                        android:contentDescription="@string/battery_saver"
+                        android:src="@drawable/battery_saver"
+                        app:tint="@color/battery_saver_text" />
+
+                    <TextView
+                        android:id="@+id/txtBatterySaver"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/battery_saver_on"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="@color/battery_saver_text" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBatteryWarning"
+                style="@style/Theme.BatteryInfo.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorErrorContainer">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
 
                     <ImageView
                         android:id="@+id/imgWarningLvl"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
+                        android:contentDescription="@string/battery_warning"
                         android:src="@drawable/battery_warning"
-                        app:tint="?attr/colorOnErrorContainer"
-                        android:contentDescription="@string/battery_warning" />
+                        app:tint="?attr/colorOnErrorContainer" />
 
                     <TextView
                         android:id="@+id/txtBatteryWarningLvl"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
                         android:text="@string/battery_level_low"
                         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                        android:textColor="?attr/colorOnErrorContainer"
-                        android:lineSpacingExtra="2dp" />
+                        android:textColor="?attr/colorOnErrorContainer" />
+
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Battery Settings Button Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBatterySettings"
                 style="@style/Theme.BatteryInfo.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="8dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="?attr/colorSecondaryContainer">
+                app:cardBackgroundColor="?attr/colorPrimary">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
-                    android:padding="20dp"
-                    android:gravity="center_vertical">
+                    android:paddingStart="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
 
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:layout_marginEnd="16dp"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_settings"
-                        app:tint="?attr/colorOnSecondaryContainer"
-                        android:layout_marginEnd="16dp" />
+                        app:tint="?attr/colorOnPrimary" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -401,43 +483,52 @@
                         android:layout_weight="1"
                         android:text="@string/open_battery_settings"
                         android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="?attr/colorOnSecondaryContainer" />
+                        android:textColor="?attr/colorOnPrimary" />
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
                         android:src="@drawable/ic_arrow_forward"
-                        app:tint="?attr/colorOnSecondaryContainer"
-                        android:alpha="0.7" />
+                        app:tint="?attr/colorOnPrimary" />
 
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp"
-                android:gravity="center_vertical">
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
 
                 <ImageView
                     android:id="@+id/imgInfo"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_marginEnd="12dp"
+                    android:contentDescription="@null"
                     android:src="@drawable/ic_info"
-                    android:contentDescription="@string/battery_warning" />
+                    app:tint="?attr/colorOnSurface" />
 
                 <TextView
                     android:id="@+id/txtInfo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/dialog_notice"
                     android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                    android:lineSpacingExtra="2dp" />
+                    android:textColor="?attr/colorOnSurface" />
+
             </LinearLayout>
+
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

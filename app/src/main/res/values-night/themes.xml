@@ -4,7 +4,7 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <style name="Theme.BatteryInfo" parent="Theme.Material3.DynamicColors.DayNight">
+    <style name="Theme.BatteryInfo" parent="Theme.Material3Expressive.DynamicColors.DayNight">
         <item name="colorPrimary">@color/colorPrimaryDark</item>
         <item name="colorOnPrimary">@color/colorOnPrimaryDark</item>
         <item name="colorPrimaryContainer">@color/colorPrimaryContainerDark</item>
@@ -40,9 +40,9 @@
     <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="Theme.Material3.DynamicColors.DayNight">
+    <style name="AppTheme.AppBarOverlay" parent="Theme.Material3Expressive.DynamicColors.DayNight">
         <item name="android:textColorPrimary">?attr/colorOnSurface</item>
     </style>
 
-    <style name="AppTheme.PopupOverlay" parent="Theme.Material3.DynamicColors.DayNight" />
+    <style name="AppTheme.PopupOverlay" parent="Theme.Material3Expressive.DynamicColors.DayNight" />
 </resources>
