@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Akkumulátor beállítások megnyitása</string>
     <string name="failed_to_open_battery_settings">Az akkumulátor beállítások megnyitása sikertelen.</string>
     <string name="discharge_speed">Merülési sebesség</string>
+    <string name="thermal_status">Hőállapot</string>
+    <string name="thermal_status_normal">Normál</string>
+    <string name="thermal_status_light">Enyhe</string>
+    <string name="thermal_status_moderate">Mérsékelt</string>
+    <string name="thermal_status_severe">Súlyos</string>
+    <string name="thermal_status_critical">Kritikus</string>
+    <string name="thermal_status_emergency">Vészhelyzeti</string>
+    <string name="thermal_status_shutdown">Leállítás</string>
+    <string name="thermal_status_unavailable">Nem érhető el</string>
 </resources>

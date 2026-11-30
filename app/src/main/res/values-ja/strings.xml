@@ -40,4 +40,13 @@
     <string name="open_battery_settings">バッテリー設定を開く</string>
     <string name="failed_to_open_battery_settings">バッテリー設定を開けませんでした。</string>
     <string name="discharge_speed">放電速度</string>
+    <string name="thermal_status">温度状態</string>
+    <string name="thermal_status_normal">正常</string>
+    <string name="thermal_status_light">軽度</string>
+    <string name="thermal_status_moderate">中程度</string>
+    <string name="thermal_status_severe">重度</string>
+    <string name="thermal_status_critical">危機的</string>
+    <string name="thermal_status_emergency">緊急</string>
+    <string name="thermal_status_shutdown">シャットダウン</string>
+    <string name="thermal_status_unavailable">利用不可</string>
 </resources>

@@ -29,8 +29,10 @@ import com.esposito.batteryinfo.ui.models.BatteryDetailItem
 import com.esposito.batteryinfo.ui.models.BatteryInfo
 import com.esposito.batteryinfo.ui.viewmodels.BatteryViewModel
 import com.esposito.batteryinfo.utils.BatteryUtils
+import com.esposito.batteryinfo.utils.ThermalUtils
 import com.esposito.batteryinfo.utils.UiUtils
 import com.google.android.material.card.MaterialCardView
+import java.io.Closeable
 import java.util.Locale
 import kotlin.math.abs
 
@@ -40,6 +42,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var batteryViewModel: BatteryViewModel
     private lateinit var detailAdapter: BatteryDetailAdapter
     private var currentBatteryInfo: BatteryInfo? = null
+    private var thermalStatusLabel: String? = null
     private val silkInterpolator = AccelerateDecelerateInterpolator()
     
     private val batteryReceiver = object : BroadcastReceiver() {
@@ -47,7 +50,9 @@ class MainActivity : AppCompatActivity() {
             updateBatteryInfo()
         }
     }
-    
+
+    private var thermalStatusSubscription: Closeable? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
@@ -188,6 +193,9 @@ class MainActivity : AppCompatActivity() {
             if (batteryInfo.cycleCount > 0) {
                 add(BatteryDetailItem(getString(R.string.cycles), batteryInfo.cycleCount.toString()))
             }
+            thermalStatusLabel?.let { statusLabel ->
+                add(BatteryDetailItem(getString(R.string.thermal_status), statusLabel))
+            }
         }
         detailAdapter.submitList(detailItems)
     }
@@ -209,13 +217,30 @@ class MainActivity : AppCompatActivity() {
             addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
         }
         registerReceiver(batteryReceiver, filter)
+        startThermalMonitoring()
         updateHandler.post(updateRunnable)
     }
     
     override fun onPause() {
         super.onPause()
         unregisterReceiver(batteryReceiver)
+        stopThermalMonitoring()
         updateHandler.removeCallbacks(updateRunnable)
+    }
+
+    private fun startThermalMonitoring() {
+        thermalStatusSubscription?.close()
+        thermalStatusSubscription = ThermalUtils.observeThermalStatus(this) { statusLabel ->
+            if (thermalStatusLabel != statusLabel) {
+                thermalStatusLabel = statusLabel
+                currentBatteryInfo?.let(::updateDetailedInfo)
+            }
+        }
+    }
+
+    private fun stopThermalMonitoring() {
+        thermalStatusSubscription?.close()
+        thermalStatusSubscription = null
     }
     
     private fun openBatterySettings() {

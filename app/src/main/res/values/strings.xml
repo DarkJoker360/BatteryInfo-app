@@ -11,6 +11,15 @@
     <string name="source">Charging Source</string>
     <string name="voltage">Voltage</string>
     <string name="temperature">Temperature</string>
+    <string name="thermal_status">Thermal status</string>
+    <string name="thermal_status_normal">Normal</string>
+    <string name="thermal_status_light">Light</string>
+    <string name="thermal_status_moderate">Moderate</string>
+    <string name="thermal_status_severe">Severe</string>
+    <string name="thermal_status_critical">Critical</string>
+    <string name="thermal_status_emergency">Emergency</string>
+    <string name="thermal_status_shutdown">Shutdown</string>
+    <string name="thermal_status_unavailable">Unavailable</string>
     <string name="technology">Technology</string>
     <string name="time_remaining">Time Remaining</string>
     <string name="unknown">Unknown</string>

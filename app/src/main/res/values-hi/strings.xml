@@ -40,4 +40,13 @@
     <string name="open_battery_settings">बैटरी सेटिंग्स खोलें</string>
     <string name="failed_to_open_battery_settings">बैटरी सेटिंग्स खोलने में विफल।</string>
     <string name="discharge_speed">डिस्चार्ज गति</string>
+    <string name="thermal_status">थर्मल स्थिति</string>
+    <string name="thermal_status_normal">सामान्य</string>
+    <string name="thermal_status_light">हल्का</string>
+    <string name="thermal_status_moderate">मध्यम</string>
+    <string name="thermal_status_severe">गंभीर</string>
+    <string name="thermal_status_critical">अत्यंत गंभीर</string>
+    <string name="thermal_status_emergency">आपातकाल</string>
+    <string name="thermal_status_shutdown">बंद</string>
+    <string name="thermal_status_unavailable">उपलब्ध नहीं</string>
 </resources>

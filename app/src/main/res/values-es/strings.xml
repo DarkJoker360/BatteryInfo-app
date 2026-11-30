@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Abrir configuración de batería</string>
     <string name="failed_to_open_battery_settings">Error al abrir la configuración de batería.</string>
     <string name="discharge_speed">Velocidad de descarga</string>
+    <string name="thermal_status">Estado térmico</string>
+    <string name="thermal_status_normal">Normal</string>
+    <string name="thermal_status_light">Leve</string>
+    <string name="thermal_status_moderate">Moderado</string>
+    <string name="thermal_status_severe">Grave</string>
+    <string name="thermal_status_critical">Crítico</string>
+    <string name="thermal_status_emergency">Emergencia</string>
+    <string name="thermal_status_shutdown">Apagado</string>
+    <string name="thermal_status_unavailable">No disponible</string>
 </resources>

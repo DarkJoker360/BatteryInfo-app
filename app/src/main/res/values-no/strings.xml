@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Åpne batteriinnstillinger</string>
     <string name="failed_to_open_battery_settings">Klarte ikke å åpne batteriinnstillinger.</string>
     <string name="discharge_speed">Utladningshastighet</string>
+    <string name="thermal_status">Termisk status</string>
+    <string name="thermal_status_normal">Normal</string>
+    <string name="thermal_status_light">Lett</string>
+    <string name="thermal_status_moderate">Moderat</string>
+    <string name="thermal_status_severe">Alvorlig</string>
+    <string name="thermal_status_critical">Kritisk</string>
+    <string name="thermal_status_emergency">Nødsituasjon</string>
+    <string name="thermal_status_shutdown">Avslåing</string>
+    <string name="thermal_status_unavailable">Ikke tilgjengelig</string>
 </resources>

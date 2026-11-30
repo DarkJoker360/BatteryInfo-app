@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Batterij instellingen openen</string>
     <string name="failed_to_open_battery_settings">Fout bij het openen van batterij instellingen.</string>
     <string name="discharge_speed">Ontlaadsnelheid</string>
+    <string name="thermal_status">Thermische status</string>
+    <string name="thermal_status_normal">Normaal</string>
+    <string name="thermal_status_light">Licht</string>
+    <string name="thermal_status_moderate">Matig</string>
+    <string name="thermal_status_severe">Ernstig</string>
+    <string name="thermal_status_critical">Kritiek</string>
+    <string name="thermal_status_emergency">Noodgeval</string>
+    <string name="thermal_status_shutdown">Uitschakelen</string>
+    <string name="thermal_status_unavailable">Niet beschikbaar</string>
 </resources>

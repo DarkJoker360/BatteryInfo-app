@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Otevřít nastavení baterie</string>
     <string name="failed_to_open_battery_settings">Nepodařilo se otevřít nastavení baterie.</string>
     <string name="discharge_speed">Rychlost vybíjení</string>
+    <string name="thermal_status">Tepelný stav</string>
+    <string name="thermal_status_normal">Normální</string>
+    <string name="thermal_status_light">Mírný</string>
+    <string name="thermal_status_moderate">Střední</string>
+    <string name="thermal_status_severe">Vážný</string>
+    <string name="thermal_status_critical">Kritický</string>
+    <string name="thermal_status_emergency">Nouzový</string>
+    <string name="thermal_status_shutdown">Vypnutí</string>
+    <string name="thermal_status_unavailable">Nedostupné</string>
 </resources>

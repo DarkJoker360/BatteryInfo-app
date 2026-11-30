@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Открыть настройки батареи</string>
     <string name="failed_to_open_battery_settings">Не удалось открыть настройки батареи.</string>
     <string name="discharge_speed">Скорость разрядки</string>
+    <string name="thermal_status">Тепловой статус</string>
+    <string name="thermal_status_normal">Нормальная</string>
+    <string name="thermal_status_light">Лёгкая</string>
+    <string name="thermal_status_moderate">Умеренная</string>
+    <string name="thermal_status_severe">Серьёзная</string>
+    <string name="thermal_status_critical">Критическая</string>
+    <string name="thermal_status_emergency">Чрезвычайная</string>
+    <string name="thermal_status_shutdown">Выключение</string>
+    <string name="thermal_status_unavailable">Недоступно</string>
 </resources>

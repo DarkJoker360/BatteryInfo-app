@@ -40,4 +40,13 @@
     <string name="open_battery_settings">Öppna batteriinställningar</string>
     <string name="failed_to_open_battery_settings">Misslyckades att öppna batteriinställningar.</string>
     <string name="discharge_speed">Urladdningshastighet</string>
+    <string name="thermal_status">Termisk status</string>
+    <string name="thermal_status_normal">Normal</string>
+    <string name="thermal_status_light">Låg</string>
+    <string name="thermal_status_moderate">Måttlig</string>
+    <string name="thermal_status_severe">Allvarlig</string>
+    <string name="thermal_status_critical">Kritisk</string>
+    <string name="thermal_status_emergency">Nödläge</string>
+    <string name="thermal_status_shutdown">Avstängning</string>
+    <string name="thermal_status_unavailable">Inte tillgänglig</string>
 </resources>

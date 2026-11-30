@@ -40,4 +40,13 @@
     <string name="open_battery_settings">開啟電池設定</string>
     <string name="failed_to_open_battery_settings">無法開啟電池設定。</string>
     <string name="discharge_speed">放電速度</string>
+    <string name="thermal_status">熱狀態</string>
+    <string name="thermal_status_normal">正常</string>
+    <string name="thermal_status_light">輕微</string>
+    <string name="thermal_status_moderate">中等</string>
+    <string name="thermal_status_severe">嚴重</string>
+    <string name="thermal_status_critical">危急</string>
+    <string name="thermal_status_emergency">緊急</string>
+    <string name="thermal_status_shutdown">關機</string>
+    <string name="thermal_status_unavailable">無法使用</string>
 </resources>

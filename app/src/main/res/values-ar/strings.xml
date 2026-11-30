@@ -40,4 +40,13 @@
     <string name="open_battery_settings">فتح إعدادات البطارية</string>
     <string name="failed_to_open_battery_settings">فشل في فتح إعدادات البطارية.</string>
     <string name="discharge_speed">سرعة التفريغ</string>
+    <string name="thermal_status">الحالة الحرارية</string>
+    <string name="thermal_status_normal">طبيعي</string>
+    <string name="thermal_status_light">خفيف</string>
+    <string name="thermal_status_moderate">متوسط</string>
+    <string name="thermal_status_severe">شديد</string>
+    <string name="thermal_status_critical">حرج</string>
+    <string name="thermal_status_emergency">طارئ</string>
+    <string name="thermal_status_shutdown">إيقاف التشغيل</string>
+    <string name="thermal_status_unavailable">غير متاح</string>
 </resources>
