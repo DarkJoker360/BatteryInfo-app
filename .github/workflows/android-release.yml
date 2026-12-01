@@ -20,7 +20,7 @@ on:
       version:
         description: Release version without the v prefix
         required: true
-        default: 2.0.4
+        default: 3.0.0
         type: string
       prerelease:
         description: Mark this GitHub release as a prerelease

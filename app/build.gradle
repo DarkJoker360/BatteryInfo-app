@@ -17,10 +17,10 @@ def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
 def hasReleaseSigning = [releaseStorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
         .every { it != null && !it.isEmpty() }
 def appVersionCode = project.findProperty('appVersionCode')
-if (appVersionCode == null || appVersionCode == 'null') appVersionCode = 11
+if (appVersionCode == null || appVersionCode == 'null') appVersionCode = 12
 else appVersionCode = appVersionCode.toString().toInteger()
 def appVersionName = project.findProperty('appVersionName')
-if (appVersionName == null || appVersionName == 'null') appVersionName = '2.0.3'
+if (appVersionName == null || appVersionName == 'null') appVersionName = '3.0.0'
 android {
     compileSdk 37
 
