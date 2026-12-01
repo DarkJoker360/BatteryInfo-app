@@ -10,15 +10,37 @@ plugins {
     id 'kotlin-kapt'
 }
 
+def releaseStorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+def releaseStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+def hasReleaseSigning = [releaseStorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
+        .every { it != null && !it.isEmpty() }
+def appVersionCode = project.findProperty('appVersionCode')
+if (appVersionCode == null || appVersionCode == 'null') appVersionCode = 11
+else appVersionCode = appVersionCode.toString().toInteger()
+def appVersionName = project.findProperty('appVersionName')
+if (appVersionName == null || appVersionName == 'null') appVersionName = '2.0.3'
 android {
     compileSdk 37
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseStorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
 
     defaultConfig {
         applicationId "com.esposito.batteryinfo"
         minSdk 26
         targetSdk 37
-        versionCode 11
-        versionName "2.0.3"
+        versionCode appVersionCode
+        versionName appVersionName
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -31,6 +53,9 @@ android {
         }
 
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
