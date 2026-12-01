@@ -70,7 +70,7 @@ class EnhancedBatteryWidget : AppWidgetProvider() {
                 } else {
                     setTextViewText(R.id.txtWidgetBatteryLevel, "?%")
                     setTextViewText(R.id.txtWidgetBatteryStatus, "Unknown")
-                    setTextViewText(R.id.txtWidgetTemperature, "?°C")
+                    setTextViewText(R.id.txtWidgetTemperature, BatteryUtils.formatTemperature(null))
                     setTextViewText(R.id.txtWidgetHealth, "?%")
                     setImageViewResource(R.id.imgWidgetBatteryIcon, R.drawable.battery_0)
                 }

@@ -12,6 +12,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
 import android.util.Log
+import androidx.core.text.util.LocalePreferences
 import com.esposito.batteryinfo.R
 import com.esposito.batteryinfo.ui.models.BatteryInfo
 import java.util.Locale
@@ -197,15 +198,27 @@ object BatteryUtils {
         return remainingChargeMicroAmpHours * 3_600_000L / -averageCurrentMicroAmps
     }
 
-    fun formatTemperature(temperature: Int): String {
-        val tempCelsius = temperature / 10f
-        val locale = Locale.getDefault()
-        return if (locale.country == "US" || locale.country == "LR" || locale.country == "MM") {
-            val tempFahrenheit = (tempCelsius * 9 / 5) + 32
-            String.format(Locale.US, "%.1f°F", tempFahrenheit)
-        } else {
-            String.format(locale, "%.1f°C", tempCelsius)
+    fun formatTemperature(temperature: Int?): String {
+        val unit = LocalePreferences.getTemperatureUnit()
+        val locale = Locale.getDefault(Locale.Category.FORMAT)
+        val tempCelsius = temperature?.div(10f)
+            ?: return if (unit == LocalePreferences.TemperatureUnit.KELVIN) "? K" else "?${temperatureUnitSymbol(unit)}"
+
+        return when (unit) {
+            LocalePreferences.TemperatureUnit.FAHRENHEIT -> {
+                val tempFahrenheit = (tempCelsius * 9 / 5) + 32
+                String.format(locale, "%.1f°F", tempFahrenheit)
+            }
+            LocalePreferences.TemperatureUnit.KELVIN ->
+                String.format(locale, "%.1f K", tempCelsius + 273.15f)
+            else -> String.format(locale, "%.1f°C", tempCelsius)
         }
+    }
+
+    private fun temperatureUnitSymbol(unit: String): String = when (unit) {
+        LocalePreferences.TemperatureUnit.FAHRENHEIT -> "°F"
+        LocalePreferences.TemperatureUnit.KELVIN -> "K"
+        else -> "°C"
     }
 
     fun formatVoltage(voltage: Int): String {
