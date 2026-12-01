@@ -85,8 +85,11 @@ object BatteryUtils {
         val isPresent = batteryStatus.getBooleanExtra(BatteryManager.EXTRA_PRESENT, false)
         batteryInfo.isPresent = isPresent
 
-        val estimatedTimeRemaining = calculateEstimatedTimeRemaining(batteryPct, isCharging)
-        batteryInfo.estimatedTimeRemaining = estimatedTimeRemaining
+        batteryInfo.estimatedTimeRemaining = if (isCharging) {
+            -1L
+        } else {
+            calculateEstimatedDischargeTimeRemaining(context)
+        }
 
         return batteryInfo
     }
@@ -176,13 +179,22 @@ object BatteryUtils {
         }
     }
 
-    private fun calculateEstimatedTimeRemaining(batteryLevel: Int, isCharging: Boolean): Long {
-        return if (isCharging) {
-            val remainingPercentage = 100 - batteryLevel
-            (remainingPercentage * 60 * 1000).toLong()
-        } else {
-            (batteryLevel * 120 * 1000).toLong()
+    private fun calculateEstimatedDischargeTimeRemaining(context: Context): Long {
+        val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+        val remainingChargeMicroAmpHours =
+            batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
+        val averageCurrentMicroAmps =
+            batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE)
+
+        if (
+            remainingChargeMicroAmpHours <= 0L ||
+            averageCurrentMicroAmps >= 0 ||
+            averageCurrentMicroAmps == Int.MIN_VALUE
+        ) {
+            return -1L
         }
+
+        return remainingChargeMicroAmpHours * 3_600_000L / -averageCurrentMicroAmps
     }
 
     fun formatTemperature(temperature: Int): String {

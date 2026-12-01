@@ -147,15 +147,20 @@ class MainActivity : AppCompatActivity() {
 
         binding.imgBatteryIcon.setImageResource(UiUtils.getBatteryIcon(batteryInfo.batteryLevel, batteryInfo.isCharging))
 
-        if (batteryInfo.isCharging && batteryInfo.chargingTimeRemaining > 0) {
-            val timeRemaining = BatteryUtils.formatDuration(batteryInfo.chargingTimeRemaining)
-            binding.txtTimeRemaining.text = timeRemaining
+        val timeRemainingMillis = when {
+            batteryInfo.isCharging && batteryInfo.chargingTimeRemaining > 0 ->
+                batteryInfo.chargingTimeRemaining
+            !batteryInfo.isCharging && batteryInfo.estimatedTimeRemaining > 0 ->
+                batteryInfo.estimatedTimeRemaining
+            else -> -1L
+        }
+        val timeRemainingContainer = binding.txtTimeRemaining.parent as android.view.ViewGroup
+        if (timeRemainingMillis > 0L) {
+            binding.txtTimeRemaining.text = BatteryUtils.formatDuration(timeRemainingMillis)
             binding.txtTimeRemaining.visibility = View.VISIBLE
-            val parent = binding.txtTimeRemaining.parent as android.view.ViewGroup
-            parent.visibility = View.VISIBLE
+            timeRemainingContainer.visibility = View.VISIBLE
         } else {
-            val parent = binding.txtTimeRemaining.parent as android.view.ViewGroup
-            parent.visibility = View.GONE
+            timeRemainingContainer.visibility = View.GONE
         }
         
         binding.txtHealthValue.text = getString(R.string.battery_level_percentage, batteryInfo.batteryHealthPercentage)
